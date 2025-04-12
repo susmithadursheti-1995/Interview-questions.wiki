@@ -64,3 +64,11 @@ stages:
         containerRegistry: 'gabVotingAppACR'
         repository: 'votingapp/vote'
         command: 'push' 
+
+Cognizant interview
+
+Modules
+templates in terraform
+resource life cycle how to ignore condition
+learn how to right modules
+
