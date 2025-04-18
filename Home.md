@@ -14,9 +14,9 @@ Send emails in pipeline when job failed
 
 # Complete ci/cd setup
 
-# Docker
-# Build and push an image to Azure Container Registry
-# https://docs.microsoft.com/azure/devops/pipelines/languages/docker
+Docker
+Build and push an image to Azure Container Registry
+https://docs.microsoft.com/azure/devops/pipelines/languages/docker
 
 trigger:
  paths:
