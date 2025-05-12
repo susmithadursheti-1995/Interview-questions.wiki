@@ -1,3 +1,18 @@
+Capgemini 12-05-2025
+Terraform backend I don't want accesskey to use
+Terraform taint
+Terraform workspace
+Terraform modules structure
+Terraform keyvault how do we call secrets with out hardcoding tfvars
+
+Ci/cd yaml code 
+How do we declare parameters in yaml script
+Where do we declare agent pools
+What are databricks artifacts
+scripting languages
+
+
+
 Capgemini
 
 # Azure Advisor Azure cost management Azure monitor and metrics help in checking and analyzing cost and cloud optimization activities
