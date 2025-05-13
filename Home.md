@@ -63,6 +63,9 @@ Switch to workspace and run `terraform apply -var-file prod.tfvars`
 
 Terraform modules structure
 
+![image](https://github.com/user-attachments/assets/35be96ff-4fc6-4533-9a91-1f78b29ef0a0)
+
+
 Terraform keyvault how do we call secrets with out hardcoding tfvars
 
 Ci/cd yaml code
