@@ -1,6 +1,17 @@
 Capgemini 12-05-2025
 
-Terraform backend I don't want accesskey to use
+Terraform backend I don't want storage account accesskey to use
+
+We need to provide contributor role to user or Service principal then we don't need any access keys to store state file in storage account.
+
+terraform {
+  backend "azurerm" {
+    resource_group_name = "tfstate-day04"
+    storage_account_name = "day0417691"
+    container_name       = "tfstate"
+    key                  = "dev.terraform.tfstate"
+  }
+}
 
 Terraform taint
 
