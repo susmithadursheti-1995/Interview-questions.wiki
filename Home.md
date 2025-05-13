@@ -57,9 +57,9 @@ Terraform workspaces allow you to manage multiple instances of the same infrastr
 
 https://github.com/nextopsvideos/terraformyt/tree/main/Azure_Example_Workspaces
 
-Switch to workspace and run terraform apply -var-file dev.tfvars
+Switch to workspace and run `terraform apply -var-file dev.tfvars`
 
-Switch to workspace and run terraform apply -var-file prod.tfvars
+Switch to workspace and run `terraform apply -var-file prod.tfvars`
 
 Terraform modules structure
 
