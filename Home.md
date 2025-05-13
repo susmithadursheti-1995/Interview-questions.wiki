@@ -24,7 +24,7 @@ Would you like help with an example of how to use -replace instead?
 Instead of using the deprecated terraform taint command, you can use terraform apply -replace to target a specific resource for replacement.
 Here’s an example:
 
-terraform apply -replace="aws_instance.example"
+`terraform apply -replace="aws_instance.example"`
 
 This tells Terraform to forcefully replace the resource named aws_instance.example, even if its configuration hasn't changed. Terraform will first destroy the existing resource and then create a new one.
 
