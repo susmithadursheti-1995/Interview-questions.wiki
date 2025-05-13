@@ -75,6 +75,10 @@ We can use tfvars and provide secrets at runtime
 
 or we want to retrieve in code itself also in the code as shown below
 
+![image](https://github.com/user-attachments/assets/0d303b94-f6ac-4ceb-b35a-69abdc036df6)
+
+Or
+
       data "azurerm_key_vault" "terrakv" {
            name                = "terrakv" // KeyVault name
            resource_group_name = "mykv" // resourceGroup
