@@ -49,6 +49,9 @@ Terraform workspaces allow you to manage multiple instances of the same infrastr
 ### Select an existing workspace
 `terraform workspace select <workspace_name>`
 
+### Shows on which workspace we are
+`terraform workspace show`
+
 ### Delete a workspace
 `terraform workspace delete <workspace_name>`
 
