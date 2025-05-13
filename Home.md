@@ -41,16 +41,16 @@ Terraform workspaces allow you to manage multiple instances of the same infrastr
 ## Common Commands:
 
 ### List available workspaces
-terraform workspace list
+`terraform workspace list`
 
 ### Create a new workspace
-terraform workspace new <workspace_name>
+`terraform workspace new <workspace_name>`
 
 ### Select an existing workspace
-terraform workspace select <workspace_name>
+`terraform workspace select <workspace_name>`
 
 ### Delete a workspace
-terraform workspace delete <workspace_name>
+`terraform workspace delete <workspace_name>`
 
 
 Terraform modules structure
