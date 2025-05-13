@@ -65,7 +65,6 @@ Terraform modules structure
 
 ![image](https://github.com/user-attachments/assets/35be96ff-4fc6-4533-9a91-1f78b29ef0a0)
 
-
 Terraform keyvault how do we call secrets with out hardcoding tfvars
 
 Ci/cd yaml code
@@ -74,7 +73,15 @@ How do we declare parameters in yaml script
 
 Where do we declare agent pools
 
-What are databricks artifacts
+What are databricks artifacts?
+
+In Azure Databricks, artifacts refer to various files and dependencies that are used within Databricks workspaces, clusters, and jobs. These artifacts can include:
+- JAR, Wheel, and Python Packages: Used for deploying custom libraries and dependencies to Databricks clusters.
+- Configuration Files (JSON, XML): Environment-specific settings and mappings required for running notebooks.
+- Global Init Scripts: Scripts that run on every cluster in a workspace, useful for enforcing organization-wide configurations.
+- Private Artifacts: Files stored in third-party tools like JFrog Artifactory or private repositories, which can be included in Databricks Asset Bundles.
+- CI/CD Pipeline Artifacts: Files generated during Continuous Integration (CI) processes, such as .whl files built using setup.py, which are later deployed via Continuous Deployment (CD) pipelines.
+
 
 scripting languages
 
