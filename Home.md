@@ -69,7 +69,27 @@ https://github.com/nextopsvideos/terraformyt/tree/main/Azure_Example_Modules
 
 ![image](https://github.com/user-attachments/assets/35be96ff-4fc6-4533-9a91-1f78b29ef0a0)
 
-Terraform keyvault how do we call secrets with out hardcoding tfvars
+Terraform keyvault how do we call secrets with out hardcoding 
+
+We can use tfvars and provide secrets at runtime
+
+or we want to retrieve in code itself also in the code as shown below
+
+data "azurerm_key_vault" "terrakv" {
+  name                = "terrakv" // KeyVault name
+  resource_group_name = "mykv" // resourceGroup
+}
+
+data "azurerm_key_vault_secret" "kvsecret" {
+name = "secret" // Name of secret
+key_vault_id = data.azurerm_key_vault.terrakv.id
+}
+
+os_profile {
+computer_name  = "vm-01"
+admin_username = "testadmin"
+admin_password = data.azurerm_key_vault_secret.kvsecret.value // Toget actual value
+}
 
 Ci/cd yaml code
 
