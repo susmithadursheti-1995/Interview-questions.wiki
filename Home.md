@@ -13,9 +13,45 @@ terraform {
   }
 }
 
+![image](https://github.com/user-attachments/assets/de76275c-463f-4cf0-940b-71206ff976af)
+
 Terraform taint
 
+The terraform taint command was used to manually mark a Terraform-managed resource as tainted, forcing it to be destroyed and recreated on the next apply. This was useful when a resource was in an undesirable state but its configuration hadn't changed.
+However, this command has been deprecated since Terraform v0.15.2. Instead, you should use the -replace option with terraform apply, which provides better visibility into the changes before they happen.
+Would you like help with an example of how to use -replace instead?
+
+Instead of using the deprecated terraform taint command, you can use terraform apply -replace to target a specific resource for replacement.
+Here’s an example:
+
+terraform apply -replace="aws_instance.example"
+
+This tells Terraform to forcefully replace the resource named aws_instance.example, even if its configuration hasn't changed. Terraform will first destroy the existing resource and then create a new one.
+
 Terraform workspace
+
+To avoid duplicating the code and to manage multiple state files we use terraform workspace.
+
+Terraform workspaces allow you to manage multiple instances of the same infrastructure configuration within a single working directory. Each workspace maintains its own state file, enabling you to create and manage separate environments without needing multiple directories.
+
+Key Features:
+- Isolation of State: Each workspace has its own state file, preventing conflicts between different deployments.
+- Easy Switching: You can switch between workspaces using **terraform workspace select <workspace_name>**.
+- Parallel Environments: Useful for managing different environments like dev, staging, and prod without duplicating configurations.
+Common Commands:
+
+# List available workspaces
+terraform workspace list
+
+# Create a new workspace
+terraform workspace new <workspace_name>
+
+# Select an existing workspace
+terraform workspace select <workspace_name>
+
+# Delete a workspace
+terraform workspace delete <workspace_name>
+
 
 Terraform modules structure
 
