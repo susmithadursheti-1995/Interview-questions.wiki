@@ -63,6 +63,8 @@ Switch to workspace and run `terraform apply -var-file prod.tfvars`
 
 Terraform modules structure
 
+If we want to implement template based deployment and to avoid repetitive code we use terraform modules
+
 https://github.com/nextopsvideos/terraformyt/tree/main/Azure_Example_Modules
 
 ![image](https://github.com/user-attachments/assets/35be96ff-4fc6-4533-9a91-1f78b29ef0a0)
