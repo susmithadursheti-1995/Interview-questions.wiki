@@ -185,6 +185,33 @@ stages:
         command: 'push' 
 
 
+
+
+```YAML 
+
+#Parametes in pipeline
+
+# File: azure-pipelines.yml
+parameters:
+- name: image
+  displayName: Pool Image
+  type: string
+  default: ubuntu-latest
+  values:
+    - windows-latest
+    - ubuntu-latest
+    - macOS-latest
+
+trigger: none
+
+jobs:
+  - job: build
+    displayName: build
+    pool: 
+      vmImage: ${{ parameters.image }}
+    steps:
+      - script: echo The image parameter is ${{ parameters.image }}
+
 ```YAML
 
 # Node.js Function App to Linux on Azure
