@@ -110,26 +110,6 @@ In Azure Databricks, artifacts refer to various files and dependencies that are 
 - Private Artifacts: Files stored in third-party tools like JFrog Artifactory or private repositories, which can be included in Databricks Asset Bundles.
 - CI/CD Pipeline Artifacts: Files generated during Continuous Integration (CI) processes, such as .whl files built using setup.py, which are later deployed via Continuous Deployment (CD) pipelines.
 
-
-scripting languages
-
-
-
-Capgemini
-
-# Azure Advisor Azure cost management Azure monitor and metrics help in checking and analyzing cost and cloud optimization activities
-
-Send emails in pipeline when job failed
-```YAML
-- task: SendEmail@1
-  displayName: 'Send an email with subject Job A failed!'
-  inputs:
-    To: 'user@test.com'
-    From: 'test@test.com'
-    Subject: 'Job A failed!'
-    SmtpServer: 'my smtp server'
-  condition: failed()
-
 # Complete ci/cd setup
 
 Docker
@@ -297,6 +277,27 @@ stages:
               appName: '$(functionAppName)'
               package: '$(Pipeline.Workspace)/drop/$(Build.BuildID).zip'
               deploymentMethod: 'zipDeploy'
+
+scripting languages
+
+
+
+Capgemini
+
+# Azure Advisor Azure cost management Azure monitor and metrics help in checking and analyzing cost and cloud optimization activities
+
+Send emails in pipeline when job failed
+```YAML
+- task: SendEmail@1
+  displayName: 'Send an email with subject Job A failed!'
+  inputs:
+    To: 'user@test.com'
+    From: 'test@test.com'
+    Subject: 'Job A failed!'
+    SmtpServer: 'my smtp server'
+  condition: failed()
+
+
 
 
 Cognizant interview
