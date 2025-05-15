@@ -120,6 +120,7 @@ Capgemini
 # Azure Advisor Azure cost management Azure monitor and metrics help in checking and analyzing cost and cloud optimization activities
 
 Send emails in pipeline when job failed
+```YAML
 - task: SendEmail@1
   displayName: 'Send an email with subject Job A failed!'
   inputs:
@@ -135,6 +136,7 @@ Docker
 Build and push an image to Azure Container Registry
 https://docs.microsoft.com/azure/devops/pipelines/languages/docker
 
+```YAML
 trigger:
  paths:
    include:
