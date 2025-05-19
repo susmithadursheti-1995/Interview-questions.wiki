@@ -1,3 +1,21 @@
+# Capgemini 19-05-2025
+
+Which replication type used for storage account and why and how much data is stored in storage account.
+
+Explain Project structure
+
+Terraform state commands like terraform pull state
+
+for each
+Count
+
+Modules structure
+
+Terraform workspaces 
+
+Terraform provisioners
+
+
 # Capgemini 12-05-2025
 
 # Terraform backend I don't want storage account accesskey to use
