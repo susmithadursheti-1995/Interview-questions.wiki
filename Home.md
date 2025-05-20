@@ -23,17 +23,17 @@ Explaining a Terraform project structure effectively requires breaking it down i
 1. Directory Layout
 Terraform projects typically follow a structured directory layout:
 
-terraform-project/
-│── modules/          # Reusable modules
-│── environments/     # Environment-specific configs (dev, prod)
-│── main.tf           # Core configuration file
-│── variables.tf      # Input variables definition
-│── outputs.tf        # Output values
-│── terraform.tfvars  # Variable values (overriding defaults)
-│── providers.tf      # Cloud provider configuration
-│── backend.tf        # Remote state backend config
-│── .terraform/       # Terraform initialization folder
-│── .tfstate          # State file managing infrastructure
+`terraform-project/`
+`│── modules/          # Reusable modules`
+`│── environments/     # Environment-specific configs (dev, prod)`
+`│── main.tf           # Core configuration file`
+`│── variables.tf      # Input variables definition`
+`│── outputs.tf        # Output values`
+`│── terraform.tfvars  # Variable values (overriding defaults)`
+`│── providers.tf      # Cloud provider configuration`
+`│── backend.tf        # Remote state backend config`
+`│── .terraform/       # Terraform initialization folder`
+`│── .tfstate          # State file managing infrastructure`
 
 
 This modular setup keeps things organized, scalable, and maintainable.
@@ -46,15 +46,15 @@ This modular setup keeps things organized, scalable, and maintainable.
 3. Modules
 A Terraform project often uses modules for reusability:
 
-modules/
-│── network/
-│   │── main.tf
-│   │── variables.tf
-│   │── outputs.tf
-│── compute/
-│   │── main.tf
-│   │── variables.tf
-│   │── outputs.tf
+`modules/`
+`│── network/`
+`│   │── main.tf`
+`│   │── variables.tf`
+`│   │── outputs.tf`
+`│── compute/`
+`│   │── main.tf`
+`│   │── variables.tf`
+`│   │── outputs.tf`
 
 
 Modules help avoid duplication and make your Terraform project scalable.
