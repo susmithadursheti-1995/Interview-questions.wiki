@@ -1,3 +1,19 @@
+# Cognizant 20-05-2025
+
+DevOps pipeline questions
+
+Terraform modify
+
+Artifact feeds
+
+How you call build number roll back build number iis pools
+
+Docker, Kuberneters
+
+Yaml Script nexus iq 
+
+sonar qube
+
 # Capgemini 19-05-2025
 
 ## Which replication type used for storage account and why and how much data is stored in storage account.
