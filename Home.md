@@ -1,20 +1,96 @@
 # Capgemini 19-05-2025
 
-Which replication type used for storage account and why and how much data is stored in storage account.
+## Which replication type used for storage account and why and how much data is stored in storage account.
 
-Explain Project structure
+- Locally Redundant Storage (LRS) – Data is replicated three times within a single datacenter.
+- Zone-Redundant Storage (ZRS) – Replicates data across multiple availability zones in the same region.
+- Geo-Redundant Storage (GRS) – Replicates data across two geographically separated regions.
+- Read-Access Geo-Redundant Storage (RA-GRS) – Similar to GRS but allows read access to the secondary region.
 
-Terraform state commands like terraform pull state
+We used Read-Access Geo-Redundant Storage (RA-GRS) provides both durability and disaster recovery, ensuring data is replicated across two geographically separated regions while allowing read access to the secondary region.
 
-for each
-Count
+An Azure Standard v2 storage account can handle up to 5 PiB (Petabytes) of data. This is the default maximum capacity, but you can request higher limits if needed by contacting Azure Support.
+
+## Explain Terraform Project structure
+
+![image](https://github.com/user-attachments/assets/c94a798d-6bf5-43a5-bdcf-09fbf958883c)
+
+![image](https://github.com/user-attachments/assets/64dd0854-00c7-46ff-bd46-6b2d42eef60d)
+
+![image](https://github.com/user-attachments/assets/c9eaa229-7660-4e7d-9ae9-80a557e78357)
+
+Explaining a Terraform project structure effectively requires breaking it down into key components while showing how they interact. Here’s a solid way to structure your explanation:
+1. Directory Layout
+Terraform projects typically follow a structured directory layout:
+terraform-project/
+│── modules/          # Reusable modules
+│── environments/     # Environment-specific configs (dev, prod)
+│── main.tf           # Core configuration file
+│── variables.tf      # Input variables definition
+│── outputs.tf        # Output values
+│── terraform.tfvars  # Variable values (overriding defaults)
+│── providers.tf      # Cloud provider configuration
+│── backend.tf        # Remote state backend config
+│── .terraform/       # Terraform initialization folder
+│── .tfstate          # State file managing infrastructure
+
+
+This modular setup keeps things organized, scalable, and maintainable.
+2. Core Files Explanation
+- main.tf → Defines resources (VMs, storage, databases).
+- variables.tf → Defines inputs to make configurations flexible.
+- outputs.tf → Captures and exposes useful values from deployments.
+- terraform.tfvars → Stores default variable values for environments.
+- .tfstate → Maintains state of provisioned infrastructure (important for tracking changes).
+3. Modules
+A Terraform project often uses modules for reusability:
+modules/
+│── network/
+│   │── main.tf
+│   │── variables.tf
+│   │── outputs.tf
+│── compute/
+│   │── main.tf
+│   │── variables.tf
+│   │── outputs.tf
+
+
+Modules help avoid duplication and make your Terraform project scalable.
+4. Execution Flow
+- Initialize: terraform init → Sets up provider plugins.
+- Plan: terraform plan → Previews changes.
+- Apply: terraform apply → Creates/updates infrastructure.
+- Destroy: terraform destroy → Removes resources.
+
+
+## Terraform state commands like terraform pull state
+
+Terraform state commands help manage the Terraform state file, which keeps track of deployed infrastructure. Here are the key ones:
+Common Terraform State Commands
+- ### View State Information
+- `terraform state list` → Lists all resources managed in the state.
+- `terraform state show <resource>` → Displays details of a specific resource in state.
+- ### Modify State
+- `terraform state mv <source> <destination>` → Moves a resource in the state file.
+- `terraform state rm <resource>` → Removes a resource from state (without destroying it).
+### - Retrieve and Refresh State
+- `terraform state pull` → Retrieves the entire state as JSON.
+- `terraform apply -refresh-only` → Refreshes state without changing infrastructure.
+### - Backup & Locking
+- Terraform automatically creates .tfstate.backup before modifying the state file.
+- `terraform force-unlock <LOCK_ID>` → Unlocks a Terraform state if it was accidentally left locked.
+Since the state file is critical, always use remote state backends (like S3, Azure Blob Storage) for better resilience.
+
+### for each
+### Count
+
+https://dev.to/pwd9000/terraform-understanding-count-and-foreach-loops-c6i
 
 Modules structure
 
-Terraform workspaces 
+![image](https://github.com/user-attachments/assets/f7de3e76-cd04-41f6-ab93-22ae8c7cb336)
 
-Terraform provisioners
-
+![image](https://github.com/user-attachments/assets/4d374b85-7e53-4551-bc6a-1d5fa18d1db6)
 
 # Capgemini 12-05-2025
 
