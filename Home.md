@@ -1,6 +1,5 @@
 # Cognizant 20-05-2025
-## The release pipeline shows success, but the app is not
- updated in Azure Web App.
+## The release pipeline shows success, but the app is not updated in Azure Web App.
  Question:
  What’s your troubleshooting strategy?
  Answer
