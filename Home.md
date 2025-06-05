@@ -73,14 +73,9 @@ jobs:
 
 For more details, check out [this guide](https://stackoverflow.com/questions/62071863/how-to-rollback-to-previous-build-in-azure-devops-using-yaml) and [this article](https://autosysops.com/blog/automatic-rollback-for-azure-deploy-with-pipeline). Would you like help integrating this into your pipeline?
 
+## Set up IIS on Windows Virtual Machine
 
-How you call build number roll back build number iis pools
-
-Docker, Kuberneters
-
-Yaml Script nexus iq 
-
-sonar qube
+https://devblogs.microsoft.com/premier-developer/set-up-iis-on-windows-virtual-machine/
 
 # Capgemini 19-05-2025
 
