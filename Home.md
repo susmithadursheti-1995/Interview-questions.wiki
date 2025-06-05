@@ -3,11 +3,76 @@
 ## When azuredevops-build-pipeline-takes-too-long 
 https://stackoverflow.com/questions/67162371/azuredevops-build-pipeline-takes-too-long25-30-minutes
 
-DevOps pipeline questions
+## How you can roll back a deployment using Azure Artifacts in Azure Pipelines.
+### Step 1: Publish Artifacts for Each Deployment
+Each successful deployment should store its artifacts in Azure Artifacts so they can be used for rollback.
 
-Terraform modify
+```YAML
+trigger:
+- main
 
-Artifact feeds
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+- script: dotnet build
+  displayName: 'Build the project'
+
+- script: dotnet pack --output $(Build.ArtifactStagingDirectory)
+  displayName: 'Package the project'
+
+- task: PublishBuildArtifacts@1
+  inputs:
+    pathToPublish: '$(Build.ArtifactStagingDirectory)'
+    artifactName: 'release-artifact'
+
+
+
+### Step 2: Rollback Using Previous Artifacts
+If a deployment fails, you can redeploy a previous artifact stored in Azure Artifacts.
+
+
+```YAML
+trigger:
+- none
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+- task: DownloadBuildArtifacts@0
+  inputs:
+    buildType: 'specific'
+    buildVersionToDownload: 'lastSuccessful'
+    artifactName: 'release-artifact'
+    targetPath: '$(Build.ArtifactStagingDirectory)'
+
+- script: dotnet restore --source $(Build.ArtifactStagingDirectory)
+  displayName: 'Restore previous successful deployment'
+
+- script: dotnet publish -o $(Build.ArtifactStagingDirectory)
+  displayName: 'Redeploy previous version'
+
+
+### Alternative: Automatic Rollback
+You can automate rollback by checking if the deployment fails and triggering a rollback.
+
+```YAML
+jobs:
+- job: Deploy
+  steps:
+  - script: dotnet publish
+    displayName: 'Deploy new version'
+  - task: PowerShell@2
+    condition: failed()
+    script: |
+      Write-Host "Deployment failed! Rolling back..."
+      az pipelines run --name 'RollbackPipeline'
+
+
+
+For more details, check out [this guide](https://stackoverflow.com/questions/62071863/how-to-rollback-to-previous-build-in-azure-devops-using-yaml) and [this article](https://autosysops.com/blog/automatic-rollback-for-azure-deploy-with-pipeline). Would you like help integrating this into your pipeline?
+
 
 How you call build number roll back build number iis pools
 
@@ -1137,3 +1202,63 @@ Key Takeaways
 ✅ Ideal for cases like IP addresses, auto-scaling, passwords, or externally managed tags.
 Would you like an advanced example on handling auto-scaling in Terraform? Let me know!
 
+ere’s an example of how you can roll back a deployment using Azure Artifacts in Azure Pipelines.
+Step 1: Publish Artifacts for Each Deployment
+Each successful deployment should store its artifacts in Azure Artifacts so they can be used for rollback.
+trigger:
+- main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+- script: dotnet build
+  displayName: 'Build the project'
+
+- script: dotnet pack --output $(Build.ArtifactStagingDirectory)
+  displayName: 'Package the project'
+
+- task: PublishBuildArtifacts@1
+  inputs:
+    pathToPublish: '$(Build.ArtifactStagingDirectory)'
+    artifactName: 'release-artifact'
+
+
+Step 2: Rollback Using Previous Artifacts
+If a deployment fails, you can redeploy a previous artifact stored in Azure Artifacts.
+trigger:
+- none
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+- task: DownloadBuildArtifacts@0
+  inputs:
+    buildType: 'specific'
+    buildVersionToDownload: 'lastSuccessful'
+    artifactName: 'release-artifact'
+    targetPath: '$(Build.ArtifactStagingDirectory)'
+
+- script: dotnet restore --source $(Build.ArtifactStagingDirectory)
+  displayName: 'Restore previous successful deployment'
+
+- script: dotnet publish -o $(Build.ArtifactStagingDirectory)
+  displayName: 'Redeploy previous version'
+
+
+Alternative: Automatic Rollback
+You can automate rollback by checking if the deployment fails and triggering a rollback.
+jobs:
+- job: Deploy
+  steps:
+  - script: dotnet publish
+    displayName: 'Deploy new version'
+  - task: PowerShell@2
+    condition: failed()
+    script: |
+      Write-Host "Deployment failed! Rolling back..."
+      az pipelines run --name 'RollbackPipeline'
+
+
+For more details, check out [this guide](https://stackoverflow.com/questions/62071863/how-to-rollback-to-previous-build-in-azure-devops-using-yaml) and [this article](https://autosysops.com/blog/automatic-rollback-for-azure-deploy-with-pipeline). Would you like help integrating this into your pipeline?
