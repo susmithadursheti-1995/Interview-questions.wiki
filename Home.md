@@ -1,5 +1,8 @@
 # Cognizant 20-05-2025
 
+## When azuredevops-build-pipeline-takes-too-long 
+https://stackoverflow.com/questions/67162371/azuredevops-build-pipeline-takes-too-long25-30-minutes
+
 DevOps pipeline questions
 
 Terraform modify
