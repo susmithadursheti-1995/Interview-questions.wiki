@@ -1,3 +1,34 @@
+# TCS 05-06-2025
+
+1. Linux commands
+how to check ports
+
+2. azure vm disk corrupted how to get back
+
+3. difference between subscription id and resource group
+
+4. difference between dynamic block and foreach
+
+5. what is microsoft entra id.
+
+6. role for terraform
+
+7. terraform drift
+
+6. git ammend.
+
+8. terraform workspace
+
+9. How did you get vulnerabilities list and how do you resolve them.
+
+10. terraform destroy command
+
+11. what are the tools used to automate patching vm.
+
+12. ticketing tool.
+
+13. config maps in kubernetes.
+
 # Cognizant 20-05-2025
 ## The release pipeline shows success, but the app is not updated in Azure Web App.
  Question:
