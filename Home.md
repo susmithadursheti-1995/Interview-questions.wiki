@@ -530,7 +530,7 @@ This ensures Terraform waits 5 seconds before creating the VM, reducing API pres
 3. Split Terraform State into Smaller Modules
 
 Instead of managing hundreds of resources in one Terraform state, break them into smaller modules.
-
+```hcl
 module "network" {
   source = "./modules/network"
 }
@@ -539,7 +539,7 @@ module "compute" {
   source = "./modules/compute"
 }
 
-
+```
 This reduces the number of API calls per Terraform execution.
 
 4. Use Azure’s Built-in Retry Mechanism
@@ -603,7 +603,8 @@ For more details, check out [this guide](https://www.fosstechnix.com/terraform-s
 Migrating Terraform state from local storage to Azure Blob Storage ensures better collaboration, security, and disaster recovery. Here’s how you can do it smoothly:
 1. Configure the Remote Backend in Azure
 First, create an Azure Storage Account and a Blob Container to store the Terraform state.
-/*terraform {
+```hcl
+terraform {
   backend "azurerm" {
     resource_group_name  = "my-resource-group"
     storage_account_name = "myterraformstorage"
@@ -611,7 +612,7 @@ First, create an Azure Storage Account and a Blob Container to store the Terrafo
     key                  = "terraform.tfstate"
   }
 }
-*/
+```
 
 This tells Terraform to store the state file in Azure Blob Storage instead of locally.
 2. Initialize Terraform with Migration
@@ -647,6 +648,7 @@ For more details, check out [this guide](https://spacelift.io/blog/terraform-mig
 To conditionally create an Azure Storage Account in Terraform modules, you can use the count or for_each meta-arguments. These ensure the resource is only created when a specific variable is set to true.
 Example Terraform Module
 1. Define Variables
+```hcl
 variable "enable_storage" {
   description = "Enable Azure Storage Account"
   type        = bool
@@ -658,8 +660,9 @@ variable "resource_group_name" {
   type        = string
 }
 
-
+```
 2. Conditional Resource Creation Using count
+```hcl
 resource "azurerm_storage_account" "example" {
   count               = var.enable_storage ? 1 : 0
   name                = "mystorageaccount"
@@ -668,28 +671,30 @@ resource "azurerm_storage_account" "example" {
   account_tier        = "Standard"
   account_replication_type = "LRS"
 }
-
+```
 
 - If enable_storage is true, Terraform creates one storage account.
 - If enable_storage is false, Terraform creates zero storage accounts.
 
 3. Conditional Outputs
+```hcl
 output "storage_account_name" {
   value = var.enable_storage ? azurerm_storage_account.example[0].name : "Storage Disabled"
 }
-
-
+```
 This ensures that if the storage account isn't created, Terraform returns "Storage Disabled" instead of an error.
 4. Module Usage
+```hcl
 module "azure_storage" {
   source              = "./modules/storage"
   resource_group_name = "my-resource-group"
   enable_storage      = true
 }
-
+```
 
 Alternative Approach: Using for_each
 If you need multiple storage accounts dynamically:
+```hcl
 resource "azurerm_storage_account" "example" {
   for_each = var.enable_storage ? { "storage1" = "mystorageaccount" } : {}
 
@@ -699,8 +704,7 @@ resource "azurerm_storage_account" "example" {
   account_tier        = "Standard"
   account_replication_type = "LRS"
 }
-
-
+```
 This method avoids indexing issues that count sometimes introduces.
 Would you like help refining this further? 🚀 You can also check out [this Stack Overflow discussion](https://stackoverflow.com/questions/60231309/conditional-creation-of-a-resource-based-on-a-variable-in-tfvars) for more insights
 
@@ -710,6 +714,7 @@ Would you like help refining this further? 🚀 You can also check out [this Sta
 Yes! Another approach is to use a single Terraform configuration with environment variables and input variables, instead of maintaining separate directories for each environment. Here’s how it works:
 1. Parameterized Configuration Using Input Variables
 Instead of having separate Terraform configurations for each environment, you use a single set of modules and pass environment-specific values via input variables.
+```hcl
 variable "environment" {}
 variable "vm_size" {}
 variable "resource_group_name" {}
@@ -725,10 +730,12 @@ module "compute" {
   resource_group_name = var.resource_group_name
 }
 
-
+```
 2. Define Environment Variables
 You can specify values using environment-specific terraform.tfvars files:
 Dev (dev.tfvars)
+
+```hcl
 environment          = "dev"
 vm_size             = "Standard_DS1_v2"
 resource_group_name = "dev-resource-group"
@@ -744,17 +751,19 @@ Prod (prod.tfvars)
 environment          = "prod"
 vm_size             = "Standard_DS3_v2"
 resource_group_name = "prod-resource-group"
-
+```
 
 3. Use Environment Variables in CLI
 Instead of manually editing files, you can apply different environments by using:
+```hcl
 terraform apply -var-file="dev.tfvars"
 terraform apply -var-file="staging.tfvars"
 terraform apply -var-file="prod.tfvars"
 
-
+```
 4. Dynamically Set Backend State
 You can make the backend configuration dynamic using environment variables:
+```hcl
 terraform {
   backend "azurerm" {
     resource_group_name  = "terraform-state-rg"
@@ -763,7 +772,7 @@ terraform {
     key                  = "${var.environment}.terraform.tfstate"
   }
 }
-
+```
 
 Advantages of This Approach
 ✅ Avoids duplicate code
@@ -781,7 +790,7 @@ Approach 1: Use Azure Key Vault
 Azure Key Vault is a secure way to store and access secrets.
 Steps to Integrate with Terraform
 - Create an Azure Key Vault
-
+```hcl
 resource "azurerm_key_vault" "example" {
   name                        = "example-keyvault"
   location                    = "East US"
@@ -789,19 +798,19 @@ resource "azurerm_key_vault" "example" {
   sku_name                    = "standard"
   tenant_id                   = "YOUR_TENANT_ID"
 }
-
+```
 
 - Store a secret in Azure Key Vault
-
+```hcl
 resource "azurerm_key_vault_secret" "example" {
   name         = "db-password"
   value        = "SuperSecurePassword"
   key_vault_id = azurerm_key_vault.example.id
 }
 
-
+```
 - Retrieve the secret in Terraform
-
+```hcl
 data "azurerm_key_vault_secret" "db_password" {
   name         = "db-password"
   key_vault_id = azurerm_key_vault.example.id
@@ -811,7 +820,7 @@ output "db_password" {
   value = data.azurerm_key_vault_secret.db_password.value
   sensitive = true
 }
-
+```
 
 ✅ Secrets are securely stored in Key Vault, preventing exposure in Terraform files.
 
@@ -819,20 +828,21 @@ Approach 2: Use Environment Variables
 Instead of hardcoding credentials, store secrets in environment variables.
 Example
 export TF_VAR_db_password="SuperSecurePassword"
-
+```hcl
 
 Then, use in Terraform:
 variable "db_password" {
   type      = string
   sensitive = true
 }
-
+```
 
 ✅ Avoids storing passwords in Terraform state or source files.
 
 Approach 3: Use Remote State with Encryption
 Store Terraform state remotely in Azure Storage with encryption.
 Example
+```hcl
 terraform {
   backend "azurerm" {
     storage_account_name = "terraformsecure"
@@ -840,7 +850,7 @@ terraform {
     key                 = "prod.terraform.tfstate"
   }
 }
-
+```
 
 ✅ Ensures state files (which may contain secrets) are protected.
 
@@ -860,6 +870,8 @@ Approach: Using Version Constraints & Semantic Versioning
 
 
 - Explicit Version Pinning in Projects- Each project using the module should specify an exact version or a range of versions in versions.tf:
+
+```hcl
 terraform {
   required_providers {
     azurerm = {
@@ -868,8 +880,9 @@ terraform {
     }
   }
 }
-
+```
 - Module Version Constraints- In each project’s Terraform configuration, restrict versions using the source parameter:
+```hcl
 module "network" {
   source  = "git::https://github.com/org/terraform-azure-network.git?ref=v2.3.0"
 }
@@ -878,7 +891,7 @@ module "network" {
   source  = "app.terraform.io/org/network-module/azure"
   version = "~> 2.0" # Allows updates within 2.x but prevents breaking changes in 3.x
 }
-
+```
 
 
 Handling Breaking Changes
@@ -898,6 +911,8 @@ When introducing major updates, follow these steps:
 Example in Azure Context
 Suppose you're managing an Azure Virtual Network (VNet) module with changes affecting subnets.
 Older version (v1.0.0 - stable)
+
+```hcl
 variable "subnet_count" {
   default = 3
 }
@@ -908,12 +923,12 @@ resource "azurerm_virtual_network" "example" {
   resource_group_name = "example-rg"
   address_space       = ["10.0.0.0/16"]
 }
-
+```
 
 New version (v2.0.0 - breaking change)
 - Changes:- subnet_count is replaced with an explicit list of subnets.
 - Breaking change requiring updates in all projects using v1.0.0.
-
+```hcl
 
 variable "subnets" {
   type = list(object({
@@ -928,7 +943,7 @@ resource "azurerm_virtual_network" "example" {
   resource_group_name = "example-rg"
   address_space       = ["10.0.0.0/16"]
 }
-
+```
 
 - Mitigation:- Create a migration guide for users moving from subnet_count to subnets.
 - Release v1.0.0 and v2.0.0 in different branches (v1.x and v2.x).
@@ -945,6 +960,7 @@ Debugging Terraform apply failures due to resource dependencies requires a syste
 Scenario: Terraform Apply Fails Due to Resource Dependencies
 You're provisioning an Azure Virtual Machine (VM) and an Azure Storage Account. The VM requires the storage account to exist first, but Terraform fails due to a dependency issue.
 Terraform Code (Before Fix)
+```hcl
 resource "azurerm_storage_account" "example" {
   name                     = "examplestoracc"
   resource_group_name      = "example-rg"
@@ -959,13 +975,14 @@ resource "azurerm_virtual_machine" "example" {
   location              = "East US"
   vm_size               = "Standard_DS1_v2"
 }
-
+```
 
 🛑 Issue: The VM relies on the storage account, but Terraform doesn't recognize this dependency. Terraform applies resources in parallel, causing failures when VM creation starts before the storage account exists.
 
 Step-by-Step Debugging & Resolution
 1️⃣ Identify the Root Cause
 Run Terraform with debug logs:
+
 TF_LOG=DEBUG terraform apply
 
 
@@ -976,6 +993,7 @@ terraform graph | dot -Tpng > graph.png
 This will help identify missing dependencies.
 2️⃣ Explicitly Define Dependencies Using depends_on
 Modify the VM resource to explicitly depend on the storage account:
+```hcl
 resource "azurerm_virtual_machine" "example" {
   name                = "examplevm"
   resource_group_name = "example-rg"
@@ -984,24 +1002,26 @@ resource "azurerm_virtual_machine" "example" {
 
   depends_on = [azurerm_storage_account.example]
 }
-
+```
 
 ✅ Now, Terraform waits for the storage account before provisioning the VM.
 3️⃣ Ensure Proper Resource Referencing
 Instead of hardcoding values, reference resources properly:
+```hcl
 resource "azurerm_virtual_machine" "example" {
   name                = "examplevm"
   resource_group_name = azurerm_storage_account.example.resource_group_name
   location            = azurerm_storage_account.example.location
 }
 
-
+```
 ✅ Terraform understands the resource relationship, reducing dependency conflicts.
 4️⃣ Apply Incrementally (If Needed)
 Run Terraform in smaller steps:
+```hcl
 terraform apply --target=azurerm_storage_account.example
 terraform apply --target=azurerm_virtual_machine.example
-
+```
 
 This helps when debugging complex configurations.
 
@@ -1029,7 +1049,7 @@ Best Practices for Terraform CI/CD Pipelines
 Example: Terraform CI/CD Pipeline Using GitHub Actions & Azure
 1. Create .github/workflows/terraform.yml
 name: Terraform CI/CD Pipeline
-
+```YML
 on:
   push:
     branches:
@@ -1060,9 +1080,10 @@ jobs:
         if: github.ref == 'refs/heads/main'
         run: terraform apply -auto-approve
 
-
+```
 2. Secure Secrets Using GitHub
 Store sensitive credentials like Azure Service Principal in GitHub Secrets:
+```YAML
 AZURE_CLIENT_ID=your-client-id
 AZURE_TENANT_ID=your-tenant-id
 AZURE_SUBSCRIPTION_ID=your-subscription-id
@@ -1074,7 +1095,8 @@ Then, access them in the pipeline:
           echo "ARM_CLIENT_ID=${{ secrets.AZURE_CLIENT_ID }}" >> $GITHUB_ENV
           echo "ARM_TENANT_ID=${{ secrets.AZURE_TENANT_ID }}" >> $GITHUB_ENV
 
-
+```
+```hcl
 3. Store Terraform State in Azure
 Modify the backend configuration:
 terraform {
@@ -1085,7 +1107,7 @@ terraform {
     key                   = "terraform.tfstate"
   }
 }
-
+```
 
 4. Manual Approval for Production
 - Use GitHub Environments or Terraform Cloud to allow manual approvals before applying changes.
@@ -1137,13 +1159,14 @@ Step 3: Decide Whether to Revert or Accept the Drift
 
 Automating Drift Detection
 Integrate Terraform drift detection into CI/CD:
+```YAML
 jobs:
   detect-drift:
     runs-on: ubuntu-latest
     steps:
       - name: Terraform Plan
         run: terraform plan
-
+```
 
 ✅ This flags unexpected infrastructure changes.
 Would you like an automated drift reconciliation strategy for production environments
@@ -1157,18 +1180,21 @@ Scenario:
 You are deploying an Azure Virtual Machine (VM), but the public IP address is dynamically allocated by Azure. If you don't use ignore_changes, Terraform will detect it as a difference every time and try to reapply the configuration.
 
 Terraform Code Without ignore_changes (Problem)
+
+```hcl
 resource "azurerm_public_ip" "example" {
   name                = "example-pip"
   location            = "East US"
   resource_group_name = "example-rg"
   allocation_method   = "Dynamic"
 }
-
+```
 
 🔴 Issue: The IP changes every time Terraform runs. Terraform will try to reapply the configuration, even though this behavior is expected.
 
 Using ignore_changes to Fix This
 Modify the resource to ignore changes to the ip_address field:
+```hcl
 resource "azurerm_public_ip" "example" {
   name                = "example-pip"
   location            = "East US"
@@ -1179,7 +1205,7 @@ resource "azurerm_public_ip" "example" {
     ignore_changes = [ip_address]
   }
 }
-
+```
 
 ✅ Now, Terraform will NOT attempt to overwrite the IP address if Azure changes it.
 
@@ -1210,6 +1236,7 @@ Would you like an advanced example on handling auto-scaling in Terraform? Let me
 ere’s an example of how you can roll back a deployment using Azure Artifacts in Azure Pipelines.
 Step 1: Publish Artifacts for Each Deployment
 Each successful deployment should store its artifacts in Azure Artifacts so they can be used for rollback.
+```YAML
 trigger:
 - main
 
@@ -1228,9 +1255,10 @@ steps:
     pathToPublish: '$(Build.ArtifactStagingDirectory)'
     artifactName: 'release-artifact'
 
-
+```
 Step 2: Rollback Using Previous Artifacts
 If a deployment fails, you can redeploy a previous artifact stored in Azure Artifacts.
+```YAML
 trigger:
 - none
 
@@ -1251,9 +1279,10 @@ steps:
 - script: dotnet publish -o $(Build.ArtifactStagingDirectory)
   displayName: 'Redeploy previous version'
 
-
+```
 Alternative: Automatic Rollback
 You can automate rollback by checking if the deployment fails and triggering a rollback.
+```YAML
 jobs:
 - job: Deploy
   steps:
@@ -1265,5 +1294,6 @@ jobs:
       Write-Host "Deployment failed! Rolling back..."
       az pipelines run --name 'RollbackPipeline'
 
+```
 
 For more details, check out [this guide](https://stackoverflow.com/questions/62071863/how-to-rollback-to-previous-build-in-azure-devops-using-yaml) and [this article](https://autosysops.com/blog/automatic-rollback-for-azure-deploy-with-pipeline). Would you like help integrating this into your pipeline?
