@@ -602,7 +602,7 @@ For more details, check out [this guide](https://www.fosstechnix.com/terraform-s
 Migrating Terraform state from local storage to Azure Blob Storage ensures better collaboration, security, and disaster recovery. Here’s how you can do it smoothly:
 1. Configure the Remote Backend in Azure
 First, create an Azure Storage Account and a Blob Container to store the Terraform state.
-terraform {
+/*terraform {
   backend "azurerm" {
     resource_group_name  = "my-resource-group"
     storage_account_name = "myterraformstorage"
@@ -610,7 +610,7 @@ terraform {
     key                  = "terraform.tfstate"
   }
 }
-
+*/
 
 This tells Terraform to store the state file in Azure Blob Storage instead of locally.
 2. Initialize Terraform with Migration
