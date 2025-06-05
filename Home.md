@@ -122,7 +122,7 @@ An Azure Standard v2 storage account can handle up to 5 PiB (Petabytes) of data.
 Explaining a Terraform project structure effectively requires breaking it down into key components while showing how they interact. Here’s a solid way to structure your explanation:
 1. Directory Layout
 Terraform projects typically follow a structured directory layout:
-
+```
 `terraform-project/`
 `│── modules/          # Reusable modules`
 `│── environments/     # Environment-specific configs (dev, prod)`
@@ -134,7 +134,7 @@ Terraform projects typically follow a structured directory layout:
 `│── backend.tf        # Remote state backend config`
 `│── .terraform/       # Terraform initialization folder`
 `│── .tfstate          # State file managing infrastructure`
-
+```
 
 This modular setup keeps things organized, scalable, and maintainable.
 2. Core Files Explanation
@@ -145,7 +145,7 @@ This modular setup keeps things organized, scalable, and maintainable.
 - .tfstate → Maintains state of provisioned infrastructure (important for tracking changes).
 3. Modules
 A Terraform project often uses modules for reusability:
-
+```
 `modules/`
 `│── network/`
 `│   │── main.tf`
@@ -155,7 +155,7 @@ A Terraform project often uses modules for reusability:
 `│   │── main.tf`
 `│   │── variables.tf`
 `│   │── outputs.tf`
-
+```
 
 Modules help avoid duplication and make your Terraform project scalable.
 4. Execution Flow
@@ -391,10 +391,10 @@ jobs:
 
 ```
 
-# Node.js Function App to Linux on Azure
-# Build a Node.js function app and deploy it to Azure as a Linux function app.
-# Add steps that analyze code, save build artifacts, deploy, and more:
-# https://docs.microsoft.com/azure/devops/pipelines/languages/javascript
+Node.js Function App to Linux on Azure
+Build a Node.js function app and deploy it to Azure as a Linux function app.
+Add steps that analyze code, save build artifacts, deploy, and more:
+https://docs.microsoft.com/azure/devops/pipelines/languages/javascript
 
 
 ```YAML
