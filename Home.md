@@ -52,7 +52,7 @@ steps:
 
 - script: dotnet publish -o $(Build.ArtifactStagingDirectory)
   displayName: 'Redeploy previous version'
-
+```
 
 ### Alternative: Automatic Rollback
 You can automate rollback by checking if the deployment fails and triggering a rollback.
@@ -69,7 +69,7 @@ jobs:
       Write-Host "Deployment failed! Rolling back..."
       az pipelines run --name 'RollbackPipeline'
 
-
+```
 
 For more details, check out [this guide](https://stackoverflow.com/questions/62071863/how-to-rollback-to-previous-build-in-azure-devops-using-yaml) and [this article](https://autosysops.com/blog/automatic-rollback-for-azure-deploy-with-pipeline). Would you like help integrating this into your pipeline?
 
