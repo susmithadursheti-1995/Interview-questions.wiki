@@ -494,7 +494,7 @@ learn how to right modules
 
 Here are some expert-level scenario-based Terraform module interview questions to test deep understanding:
 # 1. Handling Provider API Rate Limits
-# Scenario: You are deploying infrastructure using Terraform, but the cloud provider imposes API rate limits, causing failures. How would you handle this?
+## Scenario: You are deploying infrastructure using Terraform, but the cloud provider imposes API rate limits, causing failures. How would you handle this?
 
 When deploying infrastructure using Terraform in Azure, API rate limits can cause failures if too many requests are sent in a short period. Azure imposes throttling limits on Resource Manager API calls, which can lead to errors like 429 Too Many Requests.
 
@@ -511,6 +511,7 @@ This ensures Terraform only makes 5 concurrent API requests instead of the defau
 2. Implement time_sleep to Introduce Delays
 You can use the time_sleep resource to pause execution between resource creations.
 
+```hcl
 resource "time_sleep" "wait_5_seconds" {
   create_duration = "5s"
 }
@@ -523,7 +524,7 @@ resource "azurerm_virtual_machine" "example" {
 
   depends_on = [time_sleep.wait_5_seconds]
 }
-
+```
 This ensures Terraform waits 5 seconds before creating the VM, reducing API pressure.
 
 3. Split Terraform State into Smaller Modules
