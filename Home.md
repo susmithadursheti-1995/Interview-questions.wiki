@@ -26,7 +26,7 @@ steps:
     pathToPublish: '$(Build.ArtifactStagingDirectory)'
     artifactName: 'release-artifact'
 
-
+```
 
 ### Step 2: Rollback Using Previous Artifacts
 If a deployment fails, you can redeploy a previous artifact stored in Azure Artifacts.
