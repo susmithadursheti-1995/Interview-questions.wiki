@@ -345,13 +345,14 @@ stages:
         command: 'push' 
 
 
+```
 
-
-```YAML 
+ 
 
 #Parametes in pipeline
 
 # File: azure-pipelines.yml
+```YAML
 parameters:
 - name: image
   displayName: Pool Image
@@ -372,13 +373,15 @@ jobs:
     steps:
       - script: echo The image parameter is ${{ parameters.image }}
 
-```YAML
+```
 
 # Node.js Function App to Linux on Azure
 # Build a Node.js function app and deploy it to Azure as a Linux function app.
 # Add steps that analyze code, save build artifacts, deploy, and more:
 # https://docs.microsoft.com/azure/devops/pipelines/languages/javascript
 
+
+```YAML
 trigger:
 - iac-implementation
 
@@ -457,6 +460,7 @@ stages:
               appName: '$(functionAppName)'
               package: '$(Pipeline.Workspace)/drop/$(Build.BuildID).zip'
               deploymentMethod: 'zipDeploy'
+```
 
 scripting languages
 
@@ -476,7 +480,7 @@ Send emails in pipeline when job failed
     SmtpServer: 'my smtp server'
   condition: failed()
 
-
+```
 
 
 
