@@ -1,4 +1,26 @@
 # Cognizant 20-05-2025
+The release pipeline shows success, but the app is not
+ updated in Azure Web App.
+ Question:
+ What’s your troubleshooting strategy?
+ Answer
+ I’d check the deployment logs first. A common reason
+ is the wrong artifact path or a failed slot swap. I’d
+ verify the deployment task targets the correct
+ slot/environment and that the zip or artifact contains
+ the latest build. Application Insights or App Service
+ logs help confirm actual deployment.
+
+
+How do you handle concurrency limits and avoid
+ queue bottlenecks?
+ Answer
+ I’d increase the job pool capacity by adding more
+ agents or using Microsoft-hosted agents for less
+ resource-heavy tasks. I’d also prioritize critical
+ pipelines using "demands" and set concurrency limits
+ at stage level. Non-urgent jobs can be scheduled or
+ batched during off-hours.
 
 ## When azuredevops-build-pipeline-takes-too-long 
 https://stackoverflow.com/questions/67162371/azuredevops-build-pipeline-takes-too-long25-30-minutes
