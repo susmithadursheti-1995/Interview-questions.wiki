@@ -1,6 +1,7 @@
 # TCS 05-06-2025
 
 1. Linux commands how to check ports
+
 To check which ports are in use on a Linux system, you can use these commands:
 - List all listening ports
 `netstat -tuln`
