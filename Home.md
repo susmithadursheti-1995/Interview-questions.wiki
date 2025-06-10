@@ -1,9 +1,37 @@
 # TCS 05-06-2025
 
-1. Linux commands
-how to check ports
+1. Linux commands how to check ports
+To check which ports are in use on a Linux system, you can use these commands:
+- List all listening ports
+`netstat -tuln`
+- This shows TCP (-t) and UDP (-u) ports that are listening (-l) in numeric format (-n).
+- Check active connections
+`ss -tulnp`
+- A more modern alternative to netstat, this displays all listening (-l) TCP/UDP ports along with process names (-p).
+- Use lsof to check ports used by specific processes
+`lsof -i :PORT`
+- Replace PORT with the actual port number to see which process is using it.
+- Scan open ports with nmap (if installed)
+`nmap -p- localhost`
+- This scans all (1-65535) ports on the local system.
 
-2. azure vm disk corrupted how to get back
+
+2. Azure vm disk corrupted how to get back
+
+If your Azure VM disk is corrupted, you can try repairing or restoring it using Azure's built-in tools. Here are some steps you can follow:
+### 1. Use Azure VM Repair Commands
+- Launch Azure Cloud Shell.
+- Run az extension add/update.
+- Create a repair VM using az vm repair create.
+- Run repair scripts (az vm repair run) or perform manual mitigation steps.
+- Restore the repaired disk using az vm repair restore.
+### 2. Check for Available Backup
+- If you have Azure Backup enabled, you can restore the VM to a previous state.
+- Go to Azure Portal → Virtual Machines → Backup → Select a restore point.
+### 3. Manually Attach the Disk to Another VM
+- Create a new VM and attach the corrupted disk as a data disk.
+- Use disk repair tools like chkdsk (Windows) or fsck (Linux) to fix errors
+
 
 3. difference between subscription id and resource group
 
