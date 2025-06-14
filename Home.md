@@ -1,3 +1,22 @@
+# Public Sapient
+
+Azure virtualnet 
+Load balancer and application gateway
+Ways to connect onpremises to azure
+ways to restrict access to virtual machine
+
+terraform state file storage
+terraform import
+terraform state unlock if it get locked when pipeline fails
+
+condition in ci/cd 
+it should take by default dev -- devpool test test pool 
+three conditions 
+main branch automatic trigger and variable condition >80
+
+Shell script
+if disk exceeds 80 percentage write commands
+
 # TCS 05-06-2025
 
 1. Linux commands how to check ports
