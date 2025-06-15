@@ -84,11 +84,27 @@ Within the VM's operating system (Windows or Linux), you can configure firewall 
 For example, you can disable or restrict the use of RDP or SSH for certain users.
 You can also implement policies to enforce strong passwords or use SSH keys for authentication.
 
-terraform state file storage
+### Where do you store Terraform state file.
 
-terraform import
+Terraform stores the state in a remote backend like Azure Blob Storage
 
-terraform state unlock if it get locked when pipeline fails
+### Created infrastructure manually in azure and want to get it into terraform what is the process? 
+
+terraform state unlock if it get locked after pipeline failure.
+
+If your Terraform state gets locked due to a pipeline failure, you can manually unlock it using the terraform force-unlock command. Here's how:
+
+- Find the Lock ID – When Terraform locks the state, it provides a unique Lock ID in the error message.
+
+- Run the Unlock Command – Use the following command to forcefully unlock the state:
+`terraform force-unlock LOCK_ID`
+- Replace LOCK_ID with the actual ID from the error message.
+
+- Use the -force Flag (Optional) – If you want to bypass confirmation prompts, you can use:
+`terraform force-unlock -force LOCK_ID`
+- Check the Backend – If your state is stored remotely (e.g., Azure Blob Storage, S3, or Consul), you may need to manually remove the lock from the storage service.
+
+Be cautious when using force-unlock, as unlocking a state while another process is modifying it can lead to inconsistencies. If your state is local, you may need to terminate the process holding the lock.
 
 condition in ci/cd 
 
