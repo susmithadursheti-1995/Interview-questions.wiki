@@ -2,6 +2,16 @@
 
 Azure virtualnet 
 
+(https://www.scholarhat.com/tutorial/azure/what-is-microsoft-azure-virtual-network-and-architecture) is a service in [Microsoft Azure](https://azure.microsoft.com/en-in/pricing/purchase-options/azure-account/search?icid=free-search&ef_id=_k_CjwKCAiAn9a9BhBtEiwAbKg6fuPeC0p-ufI1BnkkigJ0TvttFcwYPIiueuPL5LVus9_0ImsQAQBAIBoCoYUQAvD_BwE_k_&OCID=AIDcmmf1elj9v5_SEM__k_CjwKCAiAn9a9BhBtEiwAbKg6fuPeC0p-ufI1BnkkigJ0TvttFcwYPIiueuPL5LVus9_0ImsQAQBAIBoCoYUQAvD_BwE_k_&gad_source=1&gclid=CjwKCAiAn9a9BhBtEiwAbKg6fuPeC0p-ufI1BnkkigJ0TvttFcwYPIiueuPL5LVus9_0ImsQAQBAIBoCoYUQAvD_BwE) that allows different resources, like virtual machines (VMs), databases, and applications, to communicate securely with each other. It works just like a traditional network in an office or data center but in the cloud.
+
+Azure Virtual Network (VNet)
+
+Why is it important?
+It connects different Azure services so they can work together.
+It keeps data safe by controlling who can access it.
+It allows secure connections between on-premises networks and Azure.
+It supports private communication without using the Internet.
+You can divide a VNet into smaller sections (subnets) to improve security and performance.
 
 Load balancer and application gateway
 
