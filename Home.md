@@ -306,23 +306,167 @@ Use for_each when you need to <strong>create multiple resources
 
 5. what is microsoft entra id.
 
+Microsoft Entra ID is a cloud-based identity and access management service that helps organizations securely manage user authentication and access to resources. It is part of the Microsoft Entra product family and was formerly known as Azure Active Directory (Azure AD).
+
 6. role for terraform
 
-7. terraform drift
+To create resources using Terraform in Azure, you need a role with appropriate permissions. The most commonly used roles are:
+Recommended Roles for Terraform in Azure
+- Contributor – Allows resource creation and management but does not allow role assignments.
+- Owner – Grants full control, including role assignments and policy management.
+- User Access Administrator – Allows managing role assignments but does not grant resource creation permissions.
+- Custom Role – You can define a custom role with specific permissions tailored for Terraform operations.
+
+7. what is terraform drift used for
+
+Terraform drift refers to the situation where the actual state of your infrastructure differs from the state defined in your Terraform configuration. This can happen due to manual changes, external automation, or unexpected modifications in cloud resources.
+
+Why is Terraform Drift Important?
+
+- Detects Unintended Changes – Helps identify unauthorized or accidental modifications.
+
+- Maintains Infrastructure Consistency – Ensures your environment matches the desired state.
+
+- Prevents Configuration Conflicts – Avoids issues when applying new Terraform changes.
+
+How to Detect and Manage Drift?
+
+- Terraform Refresh – Updates the state file to reflect real-world changes.
+
+- Terraform Plan – Compares the current state with the configuration to highlight differences.
+
+- Terraform Apply – Reverts drifted resources back to the desired state.
+
+- Automated Drift Detection – Some tools like HCP Terraform provide built-in drift detection.
 
 6. git ammend.
 
+The git commit --amend command is used to modify the most recent commit without creating a new one. It’s helpful when you need to fix typos, add forgotten files, or update the commit message.
+Common Use Cases
+- Change the last commit message:
+git commit --amend -m "Updated commit message"
+- 
+
 8. terraform workspace
+
+Terraform Workspaces allow you to manage multiple environments (like dev, staging, and production) using the same Terraform configuration while maintaining separate state files.
+Why Use Terraform Workspaces?
+- Isolate Environments: Each workspace has its own state file, preventing conflicts.
+- Easier Testing: Create temporary environments for testing changes before applying them to production.
+- Multi-Region Deployments: Deploy infrastructure in different regions using the same configuration.
+- Simplifies Management: No need to duplicate Terraform code for different environments.
+
 
 9. How did you get vulnerabilities list and how do you resolve them.
 
+Azure provides vulnerability management through various security tools and best practices to identify, assess, and remediate security risks.
+
+How Vulnerabilities Are Identified
+
+- Azure Security Center: Continuously scans virtual machines, containers, and databases for vulnerabilities.
+- Microsoft Defender for Cloud: Provides security recommendations and alerts for misconfigurations.
+- Azure Policy & Compliance: Ensures security policies are enforced across resources.
+- Third-Party Scanners: Tools like Qualys and Nessus can be integrated for deeper vulnerability assessments.
+How Vulnerabilities Are Resolved
+- Automated Patching: Use Azure Update Management to apply security patches to VMs.
+- Configuration Hardening: Restrict access, enforce multi-factor authentication, and disable unnecessary services.
+- Network Security: Implement Azure Firewall, NSGs, and DDoS protection to mitigate threats.
+- Continuous Monitoring: Compare vulnerability scans over time to ensure remediation.
+- Risk-Based Prioritization: Use Common Vulnerability Scoring System (CVSS) to prioritize fixes.
+
 10. terraform destroy command
+
+In Azure, the terraform destroy command is used to delete all resources managed by Terraform within a given configuration. This helps in removing infrastructure that is no longer needed, reducing costs and security risks.
+Example: Destroying Azure Resources
+Let's say you have an Azure Resource Group and a Virtual Network created using Terraform:
+resource "azurerm_resource_group" "rg" {
+  name     = "myTFResourceGroup"
+  location = "West US"
+}
+
+resource "azurerm_virtual_network" "vnet" {
+  name                = "myTFVnet"
+  location            = azurerm_resource_group.rg.location
+  resource_group_name = azurerm_resource_group.rg.name
+  address_space       = ["10.0.0.0/16"]
+}
+
+
+To destroy these resources, run:
+terraform destroy
+
+
+Terraform will prompt for confirmation before deleting the resources.
+Example Output
+Terraform will perform the following actions:
+  # azurerm_resource_group.rg will be destroyed
+  # azurerm_virtual_network.vnet will be destroyed
+
+Plan: 0 to add, 0 to change, 2 to destroy.
+Do you really want to destroy all resources? [yes/no]
+
+
+Once confirmed, Terraform will remove the Resource Group and Virtual Network from Azure.
 
 11. what are the tools used to automate patching vm.
 
+There are several tools available to automate VM patching, ensuring security and compliance while reducing manual effort. Here are some commonly used solutions:
+Azure-Based Tools
+- Azure Update Management: A built-in service that automates patching for Windows and Linux VMs across Azure and on-premises environments. It allows scheduling updates and monitoring compliance.
+- Automatic VM Guest Patching: Azure automatically applies critical and security patches to VMs during off-peak hours, reducing downtime.
+Third-Party Tools
+- VMware Update Manager (VUM): Automates patching for VMware ESXi hosts and VMs, ensuring they remain up to date.
+- Qualys Patch Management: Provides automated patching for cloud and on-premises VMs, integrating with security assessments.
+- Microsoft System Center Configuration Manager (SCCM): Helps manage and deploy patches across enterprise environments.
+- Ansible & PowerShell Scripts: Custom automation scripts for patching VMs in Azure, AWS, and VMware environments.
+
 12. ticketing tool.
 
+servicenow, Azure Boards
+
 13. config maps in kubernetes.
+
+In Kubernetes, ConfigMaps are used to store non-confidential configuration data in key-value pairs. They allow you to separate configuration settings from application code, making applications more portable and easier to manage across different environments.
+
+Key Features of ConfigMaps:
+
+- Store configuration data as key-value pairs.
+
+- Can be used as environment variables, command-line arguments, or mounted as configuration files inside a container.
+
+- Help in decoupling configuration from container images.
+
+- Not encrypted—for sensitive data, use Secrets instead.
+
+- Size limit of 1 MiB—for larger configurations, consider using a volume or external storage.
+
+Example of a ConfigMap:
+```yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: my-config
+data:
+  database_host: "localhost"
+  app_mode: "production"
+```
+
+How to Use ConfigMaps:
+
+- Create a ConfigMap using kubectl:
+
+`kubectl create configmap my-config --from-literal=database_host=localhost --from-literal=app_mode=production`
+
+Mount it in a Pod:
+```yaml
+envFrom:
+  - configMapRef:
+      name: my-config
+```
+
+
+
+
 
 # Cognizant 20-05-2025
 ## The release pipeline shows success, but the app is not updated in Azure Web App.
