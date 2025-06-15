@@ -90,7 +90,7 @@ Terraform stores the state in a remote backend like Azure Blob Storage
 
 ### Created infrastructure manually in azure and want to get it into terraform what is the process? 
 
-terraform state unlock if it get locked after pipeline failure.
+### If state file get locked after pipeline failure.
 
 If your Terraform state gets locked due to a pipeline failure, you can manually unlock it using the terraform force-unlock command. Here's how:
 
@@ -106,15 +106,113 @@ If your Terraform state gets locked due to a pipeline failure, you can manually 
 
 Be cautious when using force-unlock, as unlocking a state while another process is modifying it can lead to inconsistencies. If your state is local, you may need to terminate the process holding the lock.
 
-condition in ci/cd 
+Write a condition in ci/cd it should take by default dev -- devpool test -- test pool 
 
-it should take by default dev -- devpool test test pool 
+You can achieve this in an Azure DevOps YAML pipeline by using parameters to dynamically select the agent pool based on the environment. Here's an example:
+```YAML
+parameters:
+  - name: environment
+    type: string
+    default: 'dev'
+    values:
+      - dev
+      - test
 
-three conditions 
-main branch automatic trigger and variable condition >80
+jobs:
+  - job: Build
+    pool:
+      ${{ if eq(parameters.environment, 'dev') }}:
+        name: DevPool
+      ${{ if eq(parameters.environment, 'test') }}:
+        name: TestPool
+    steps:
+      - script: echo "Running on ${{ parameters.environment }} environment"
+```
+Explanation:
+- The parameters section defines an environment parameter with possible values dev and test.
+- The pool selection uses conditional logic to assign DevPool for dev and TestPool for test.
+- The pipeline will execute on the appropriate pool based on the selected environment.
+
+Write a condition that test Stage should run only when pipeline is automatically triggered from the main branch, while also checking a variable condition.
+
+You can configure an Azure DevOps YAML pipeline to automatically trigger when changes are pushed to the main branch, while also checking a variable condition and ensuring it runs only when triggered automatically. Here's how:
+```YAML
+trigger:
+  branches:
+    include:
+      - main  # Automatically triggers when changes are pushed to the main branch
+
+variables:
+  testEnabled: true  # Define a variable to control test execution
+
+stages:
+  - stage: Test
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'), eq(variables['Build.Reason'], 'IndividualCI'), eq(variables['testEnabled'], 'true'))
+    jobs:
+      - job: RunTests
+        steps:
+          - script: echo "Running tests because the pipeline was triggered automatically from the main branch and testEnabled is true"
+```
+
+Explanation:
+
+- The trigger section ensures the pipeline automatically runs when changes are pushed to the main branch.
+
+- The testEnabled variable controls whether the Test stage should execute.
+
+- The condition ensures the Test stage runs only if:
+
+- The pipeline execution is successful (succeeded()).
+
+- The pipeline was triggered from the main branch (eq(variables['Build.SourceBranch'], 'refs/heads/main')).
+
+- The pipeline was automatically triggered (eq(variables['Build.Reason'], 'IndividualCI')).
+
+- The variable testEnabled is set to true (eq(variables['testEnabled'], 'true')).
+
+This setup ensures that the Test stage runs only when all three conditions are met
+
 
 Shell script
 if disk exceeds 80 percentage write commands
+
+You can integrate disk usage monitoring into your CI/CD pipeline to trigger alerts when disk space exceeds 80%. Here's how you can do it in an Azure DevOps pipeline:
+```YAML
+trigger:
+  branches:
+    include:
+      - main  # Automatically triggers when changes are pushed to the main branch
+
+variables:
+  diskThreshold: 80  # Set the disk usage threshold
+
+stages:
+  - stage: MonitorDisk
+    jobs:
+      - job: CheckDiskUsage
+        steps:
+          - script: |
+              DISK_USAGE=$(df -h / | awk 'NR==2 {print $5}' | sed 's/%//')
+              if [ "$DISK_USAGE" -ge "${{ variables.diskThreshold }}" ]; then
+                echo "Warning: Disk usage is at $DISK_USAGE%"
+                exit 1  # Fail the pipeline if disk usage exceeds threshold
+              else
+                echo "Disk usage is within limits: $DISK_USAGE%"
+              fi
+```
+Explanation:
+- The pipeline automatically triggers when changes are pushed to the main branch.
+- The diskThreshold variable defines the maximum allowed disk usage.
+- The script:
+- Retrieves the disk usage percentage.
+- Compares it against the threshold (80%).
+- Fails the pipeline (exit 1) if disk usage exceeds the limit.
+- Prints a warning message.
+Enhancements:
+- You can send an email alert using a notification service.
+- Extend this to monitor multiple disks.
+- Add logging for historical tracking.
+
 
 # TCS 05-06-2025
 
