@@ -1,21 +1,29 @@
 # Public Sapient
 
-Azure virtualnet 
-
-(https://www.scholarhat.com/tutorial/azure/what-is-microsoft-azure-virtual-network-and-architecture) is a service in [Microsoft Azure](https://azure.microsoft.com/en-in/pricing/purchase-options/azure-account/search?icid=free-search&ef_id=_k_CjwKCAiAn9a9BhBtEiwAbKg6fuPeC0p-ufI1BnkkigJ0TvttFcwYPIiueuPL5LVus9_0ImsQAQBAIBoCoYUQAvD_BwE_k_&OCID=AIDcmmf1elj9v5_SEM__k_CjwKCAiAn9a9BhBtEiwAbKg6fuPeC0p-ufI1BnkkigJ0TvttFcwYPIiueuPL5LVus9_0ImsQAQBAIBoCoYUQAvD_BwE_k_&gad_source=1&gclid=CjwKCAiAn9a9BhBtEiwAbKg6fuPeC0p-ufI1BnkkigJ0TvttFcwYPIiueuPL5LVus9_0ImsQAQBAIBoCoYUQAvD_BwE) that allows different resources, like virtual machines (VMs), databases, and applications, to communicate securely with each other. It works just like a traditional network in an office or data center but in the cloud.
-
-Azure Virtual Network (VNet)
+Q 1. What is Azure Virtual Network (VNet), and why is it important?
+ 
+Azure Virtual Network (VNet) is a service in Azure that allows different resources, like virtual machines (VMs), databases, and applications, to communicate securely with each other. It works just like a traditional network in an office or data center but in the cloud.
 
 Why is it important?
+
 It connects different Azure services so they can work together.
+
 It keeps data safe by controlling who can access it.
+
 It allows secure connections between on-premises networks and Azure.
+
 It supports private communication without using the Internet.
+
 You can divide a VNet into smaller sections (subnets) to improve security and performance.
 
-Load balancer and application gateway
+Q2. Explain the difference between Azure Load Balancer and Azure Application Gateway.
 
-Ways to connect onpremises to azure
+Azure Load Balancer and Azure Application Gateway are both services that help distribute network traffic, but they have different uses.
+
+![image](https://github.com/user-attachments/assets/a82acd1d-d430-488d-a73d-288051971375)
+
+
+Ways to connect on-premises to azure
 
 ways to restrict access to virtual machine
 
@@ -1409,4 +1417,13 @@ jobs:
 
 ```
 
-For more details, check out [this guide](https://stackoverflow.com/questions/62071863/how-to-rollback-to-previous-build-in-azure-devops-using-yaml) and [this article](https://autosysops.com/blog/automatic-rollback-for-azure-deploy-with-pipeline). Would you like help integrating this into your pipeline?
+For more details, check out [this guide](https://stackoverflow.com/questions/62071863/how-to-rollback-to-previous-build-in-azure-devops-using-yaml) and [this article](https://autosysops.com/blog/automatic-rollback-for-azure-deploy-with-pipeline). Would you like help integrating this into your pipeline?Q2. Explain the difference between Azure Load Balancer and Azure Application Gateway.
+[Azure Load Balancer](https://www.scholarhat.com/tutorial/azure/azure-load-balancer#:~:text=Azure%20Load%20Balancer%20is%20a%20cloud%20service%20that%20automatically%20distributes,to%20provide%20optimal%20resource%20management.) and Azure Application Gatewayare both services that help distribute network traffic, but they have different uses.
+
+Factor	Azure Load Balancer	Azure Application Gateway
+Function	Distributes traffic based on IP address and port number.	Routes traffic based on URL, hostname, or HTTP headers.
+Works At	Network Level (Layer 4 - TCP/UDP)	Application Level (Layer 7 - HTTP/HTTPS)
+Purpose	Spreads traffic based on IP address and port	Routes web traffic and secures websites
+Use Cases	Best for general traffic like database servers, VMs, and gaming servers	Best for web applications needing SSL termination and security
+Security	No security features	Has a built-in Web Application Firewall (WAF)
+SSL Termination	Does not support SSL termination.	Supports SSL termination, making HTTPS traffic management easier.
