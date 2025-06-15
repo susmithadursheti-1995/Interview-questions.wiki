@@ -252,7 +252,57 @@ If your Azure VM disk is corrupted, you can try repairing or restoring it using 
 
 3. difference between subscription id and resource group
 
+In Azure, a Subscription ID and a Resource Group serve different purposes:
+
+- Subscription ID: A unique identifier assigned to an Azure subscription. It defines the billing scope and access control for all resources within that subscription. Multiple resource groups can exist within a single subscription.
+
+- Resource Group: A logical container for managing related Azure resources. It helps organize and manage resources like virtual machines, storage accounts, and databases under a common scope.
+
+
 4. difference between dynamic block and foreach
+
+In Terraform, both dynamic blocks and for_each are used for iteration, but they serve different purposes 
+Key Differences
+
+Feature | dynamic Block | for_each
+-- | -- | --
+`Purpose | Used inside a resource block to dynamically generate nested configurations | Used to create multiple instances of a resource or module`
+`Input Type | Accepts a list or map | Requires a map or set of strings`
+`Usage | Iterates over a collection to generate multiple attributes within a single resource | Iterates over a collection to create multiple resources`
+`Example | Used for dynamically generating security rules inside a firewall resource | Used for provisioning multiple virtual machines based on a list of configurations`
+
+
+Example Usage
+Using dynamic Block
+```HCL
+resource "aws_security_group" "example" {
+  name = "example-sg"
+
+  dynamic "ingress" {
+    for_each = var.ports
+    content {
+      from_port   = ingress.value
+      to_port     = ingress.value
+      protocol    = "tcp"
+      cidr_blocks = ["0.0.0.0/0"]
+    }
+  }
+}
+```
+Here, dynamic is used to <strong>generate multiple ingress rules</strong> inside a single security group.
+Using for_each
+```HCL
+resource "aws_instance" "example" {
+  for_each = var.instances
+  ami      = each.value.ami
+  instance_type = each.value.type
+}
+```
+Here, for_each is used to <strong>create multiple EC2 instances</strong>, each with different configurations.
+When to Use Which?
+Use dynamic when you need to repeat attributes inside a single resource
+Use for_each when you need to <strong>create multiple resources
+
 
 5. what is microsoft entra id.
 
