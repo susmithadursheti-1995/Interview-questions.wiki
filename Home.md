@@ -2,6 +2,7 @@
 
 Azure virtualnet 
 
+
 Load balancer and application gateway
 
 Ways to connect onpremises to azure
