@@ -262,10 +262,6 @@ In Azure, a Subscription ID and a Resource Group serve different purposes:
 
 In Terraform (especially with Azure resources), both dynamic blocks and for_each are used to handle repetition and iteration, but they serve different purposes and are used in different contexts.
 
-5. what is microsoft entra id.
-
-Microsoft Entra ID is a cloud-based identity and access management service that helps organizations securely manage user authentication and access to resources. It is part of the Microsoft Entra product family and was formerly known as Azure Active Directory (Azure AD).
-
 foreach block
 
 Used to create multiple instances of a resource, module, or inline block.
@@ -302,6 +298,10 @@ resource "azurerm_network_interface" "example" {
   }
 }
 ```
+
+5. what is microsoft entra id.
+
+Microsoft Entra ID is a cloud-based identity and access management service that helps organizations securely manage user authentication and access to resources. It is part of the Microsoft Entra product family and was formerly known as Azure Active Directory (Azure AD).
 
 6. role for terraform
 
