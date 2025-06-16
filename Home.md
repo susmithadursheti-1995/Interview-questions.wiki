@@ -374,6 +374,7 @@ How Vulnerabilities Are Resolved
 In Azure, the terraform destroy command is used to delete all resources managed by Terraform within a given configuration. This helps in removing infrastructure that is no longer needed, reducing costs and security risks.
 Example: Destroying Azure Resources
 Let's say you have an Azure Resource Group and a Virtual Network created using Terraform:
+```HCL
 resource "azurerm_resource_group" "rg" {
   name     = "myTFResourceGroup"
   location = "West US"
@@ -385,7 +386,7 @@ resource "azurerm_virtual_network" "vnet" {
   resource_group_name = azurerm_resource_group.rg.name
   address_space       = ["10.0.0.0/16"]
 }
-
+```
 
 To destroy these resources, run:
 terraform destroy
@@ -394,8 +395,9 @@ terraform destroy
 Terraform will prompt for confirmation before deleting the resources.
 Example Output
 Terraform will perform the following actions:
-  # azurerm_resource_group.rg will be destroyed
-  # azurerm_virtual_network.vnet will be destroyed
+
+  azurerm_resource_group.rg will be destroyed
+  azurerm_virtual_network.vnet will be destroyed
 
 Plan: 0 to add, 0 to change, 2 to destroy.
 Do you really want to destroy all resources? [yes/no]
@@ -407,9 +409,12 @@ Once confirmed, Terraform will remove the Resource Group and Virtual Network fro
 
 There are several tools available to automate VM patching, ensuring security and compliance while reducing manual effort. Here are some commonly used solutions:
 Azure-Based Tools
+
 - Azure Update Management: A built-in service that automates patching for Windows and Linux VMs across Azure and on-premises environments. It allows scheduling updates and monitoring compliance.
 - Automatic VM Guest Patching: Azure automatically applies critical and security patches to VMs during off-peak hours, reducing downtime.
+
 Third-Party Tools
+
 - VMware Update Manager (VUM): Automates patching for VMware ESXi hosts and VMs, ensuring they remain up to date.
 - Qualys Patch Management: Provides automated patching for cloud and on-premises VMs, integrating with security assessments.
 - Microsoft System Center Configuration Manager (SCCM): Helps manage and deploy patches across enterprise environments.
