@@ -110,23 +110,22 @@ Write a condition in ci/cd it should take by default dev -- devpool test -- test
 
 You can achieve this in an Azure DevOps YAML pipeline by using parameters to dynamically select the agent pool based on the environment. Here's an example:
 ```YAML
-parameters:
-  - name: environment
-    type: string
-    default: 'dev'
-    values:
-      - dev
-      - test
 
-jobs:
-  - job: Build
-    pool:
-      ${{ if eq(parameters.environment, 'dev') }}:
-        name: DevPool
-      ${{ if eq(parameters.environment, 'test') }}:
-        name: TestPool
-    steps:
-      - script: echo "Running on ${{ parameters.environment }} environment"
+parameters:
+  - name: environment
+    displayName: 'Select Environment'
+    type: string
+    default: dev
+    values:
+      - dev
+      - test
+
+pool:
+  name: ${{ parameters.environment == 'dev' && 'devpool' || parameters.environment == 'test' && 'testpool' || 'defaultpool' }}
+
+steps:
+- script: echo "Running in ${{ parameters.environment }} environment using the appropriate pool"
+
 ```
 Explanation:
 - The parameters section defines an environment parameter with possible values dev and test.
