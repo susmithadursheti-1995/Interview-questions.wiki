@@ -260,52 +260,48 @@ In Azure, a Subscription ID and a Resource Group serve different purposes:
 
 4. difference between dynamic block and foreach
 
-In Terraform, both dynamic blocks and for_each are used for iteration, but they serve different purposes 
-Key Differences
-
-Feature | dynamic Block | for_each
--- | -- | --
-`Purpose | Used inside a resource block to dynamically generate nested configurations | Used to create multiple instances of a resource or module`
-`Input Type | Accepts a list or map | Requires a map or set of strings`
-`Usage | Iterates over a collection to generate multiple attributes within a single resource | Iterates over a collection to create multiple resources`
-`Example | Used for dynamically generating security rules inside a firewall resource | Used for provisioning multiple virtual machines based on a list of configurations`
-
-
-Example Usage
-Using dynamic Block
-```HCL
-resource "aws_security_group" "example" {
-  name = "example-sg"
-
-  dynamic "ingress" {
-    for_each = var.ports
-    content {
-      from_port   = ingress.value
-      to_port     = ingress.value
-      protocol    = "tcp"
-      cidr_blocks = ["0.0.0.0/0"]
-    }
-  }
-}
-```
-Here, dynamic is used to <strong>generate multiple ingress rules</strong> inside a single security group.
-Using for_each
-```HCL
-resource "aws_instance" "example" {
-  for_each = var.instances
-  ami      = each.value.ami
-  instance_type = each.value.type
-}
-```
-Here, for_each is used to <strong>create multiple EC2 instances</strong>, each with different configurations.
-When to Use Which?
-Use dynamic when you need to repeat attributes inside a single resource
-Use for_each when you need to <strong>create multiple resources
-
+In Terraform (especially with Azure resources), both dynamic blocks and for_each are used to handle repetition and iteration, but they serve different purposes and are used in different contexts.
 
 5. what is microsoft entra id.
 
 Microsoft Entra ID is a cloud-based identity and access management service that helps organizations securely manage user authentication and access to resources. It is part of the Microsoft Entra product family and was formerly known as Azure Active Directory (Azure AD).
+
+foreach block
+
+Used to create multiple instances of a resource, module, or inline block.
+Works at the resource or module level.
+Ideal when you want to instantiate multiple copies of something.
+
+```HCL
+resource "azurerm_resource_group" "example" {
+  for_each = toset(["dev", "test", "prod"])
+  name     = "rg-${each.key}"
+  location = "East US"
+}
+```
+
+Dynamic block
+
+Used inside a resource to dynamically generate nested blocks (like tags, settings, ip_configuration, etc.).
+Useful when the number or structure of nested blocks is not fixed.
+Cannot be used to create multiple resources—only nested blocks within a resource.
+
+```HCL
+resource "azurerm_network_interface" "example" {
+  name                = "nic-example"
+  location            = "East US"
+  resource_group_name = "example-rg"
+
+  dynamic "ip_configuration" {
+    for_each = var.ip_configs
+    content {
+      name                          = ip_configuration.value.name
+      subnet_id                     = ip_configuration.value.subnet_id
+      private_ip_address_allocation = "Dynamic"
+    }
+  }
+}
+```
 
 6. role for terraform
 
