@@ -78,17 +78,147 @@ FROM gcr.io/distroless/static-debian12
 COPY --from=builder /app/myapp /
 CMD ["/myapp"]
 ```
+To restrict Kubernetes pods to specific CPU and memory resources, you define <strong>resource requests and limits</strong> in your pod or container spec. This ensures your workloads don’t hog cluster resources or starve others.</p>
+<p></p>
+<p>⚙️ Key Concepts</p>
+<p>
+Term | Description
+-- | --
+Request | Minimum amount of CPU/memory guaranteed for the container
+Limit | Maximum amount of CPU/memory the container is allowed to use
 
-Q. Difference between ansible and 
 
-Q. count and if function
+</p>
+<p></p>
+<p>📄 Example YAML Snippet</p>
+<p><p>apiVersion: v1
+kind: Pod
+metadata:
+  name: resource-demo
+spec:
+  containers:
+  - name: app-container
+    image: nginx
+    resources:
+      requests:
+        memory: "256Mi"
+        cpu: "250m"
+      limits:
+        memory: "512Mi"
+        cpu: "500m"
+</p>
+</p>
+<ul><li><code>250m</code> means 0.25 CPU cores</li>
+<li>If the container tries to use more than <code>500m</code> CPU or <code>512Mi</code> memory, Kubernetes will throttle or kill it</li>
+</ul>
+<p></p>
+<p>🛡️ Why It Matters</p>
+<ul><li>Prevents <strong>resource exhaustion</strong> on nodes</li>
+<li>Improves <strong>cluster stability</strong></li>
+<li>Enables <strong>fair scheduling</strong> by the Kubernetes scheduler</li>
+</ul>
+<p></p>
+<p>🧩 Bonus: Enforce Defaults with LimitRange</p>
+<p>You can use a <code>LimitRange</code> object to <strong>automatically apply default requests and limits</strong> in a namespace:</p>
+<p><p>apiVersion: v1
+kind: LimitRange
+metadata:
+  name: default-limits
+  namespace: dev
+spec:
+  limits:
+  - default:
+      cpu: "500m"
+      memory: "512Mi"
+    defaultRequest:
+      cpu: "250m"
+      memory: "256Mi"
+    type: Container
+</p>
+</p>
+<p>This ensures all containers in the <code>dev</code> namespace get sane defaults—even if developers forget to set them.</p>
+
+Q. Difference between ansible and Terraform modules
+
+Terraform modules</strong> differ from <strong>Ansible</strong>—they’re often used together, but they serve distinct purposes in the DevOps world:</p>
+<p></p>
+<p>🧱 Terraform Modules</p>
+<ul><li><strong>Purpose</strong>: Reusable building blocks for provisioning infrastructure</li>
+<li><strong>Language</strong>: Written in <strong>HCL (HashiCorp Configuration Language)</strong></li>
+<li><strong>Functionality</strong>:</li>
+<ul><li>Define cloud resources like VMs, networks, storage</li>
+<li>Use modules to organize and reuse infrastructure code</li>
+<li>Declarative: you describe the desired state, and Terraform figures out how to get there</li>
+</ul>
+<li><strong>Stateful</strong>: Maintains a state file to track infrastructure changes</li>
+<li><strong>Example Use</strong>: Creating an AKS cluster with reusable networking and IAM modules</li>
+</ul>
+<p></p>
+<p>🛠️ Ansible</p>
+<ul><li><strong>Purpose</strong>: Configuration management and automation</li>
+<li><strong>Language</strong>: Written in <strong>YAML</strong> (playbooks)</li>
+<li><strong>Functionality</strong>:</li>
+<ul><li>Install packages, configure services, manage users</li>
+<li>Uses roles and tasks to organize automation logic</li>
+<li>Imperative: you define step-by-step instructions</li>
+</ul>
+<li><strong>Stateless</strong>: Executes tasks without tracking previous state</li>
+<li><strong>Example Use</strong>: Installing Java, setting up Maven, deploying a WAR file to Tomcat</li>
+</ul>
+<p></p>
+<p>🔍 Side-by-Side Comparison</p>
+<p>
+Feature | Terraform Modules | Ansible
+-- | -- | --
+Primary Role | Infrastructure provisioning | Configuration & automation
+Language | HCL | YAML
+Execution Style | Declarative | Imperative
+State Management | Maintains state file | Stateless by default
+Reusability | Modules | Roles and tasks
+Typical Use Case | Create AKS, VMs, networks | Configure apps, patch systems
+
+Q. count and for each function
+
+- Multiple Resource Creation
+You need to provision five identical Azure Network Security Groups. How would you define your resource block to handle this repetition dynamically based on input?
+- Dynamic Naming Convention
+Assume you're deploying resources in multiple regions. How would you generate region-specific names and ensure each resource gets tagged appropriately during creation?
+- Conditional Deployment
+You’re setting up a monitoring agent, but it should only be deployed if an enable_monitoring flag is true. What logic would you use inside your resource definition to control this condition?
+- List-Based VM Provisioning
+Given a list of VM names, how would you structure your configuration to provision each VM with its respective name, size, and tags—assuming the list is defined in a variable?
+- Map-Based Storage Deployment
+You're provided a map containing storage account names and SKU types. How would you structure your configuration so each storage account is created with its corresponding settings from the map?
+- Selective Execution Based on Attributes
+You have a list of virtual machines, each with an attribute indicating whether logging is enabled. How would you define the configuration so that logging resources are created only for the ones with logging = true?
+- Referencing Dynamically Created Resources
+You've created multiple subnets dynamically. How would you refer to one specific subnet (say, the one in the prod environment) in another resource like a VM configuration block?
+- Tag Generation Inside a Resource Block
+How would you define tagging logic for a resource so that multiple tags can be applied based on a variable-defined map of keys and values
+
 
 Q. kubernetes cluster / vulnerabilities resolve
 
-Q. How you tag ssl certificates for webapps
+Q. How you bind ssl certificates for webapps
 
-Q.
-
+o bind an SSL certificate to an Azure Web App, you're essentially securing a custom domain with HTTPS. Here's how you can do it step by step:
+🔒 Steps to Bind SSL Certificate in Azure Web App
+1. Upload the Certificate
+- Go to your Web App in the Azure Portal.
+- Navigate to TLS/SSL settings → Private Key Certificates (.pfx).
+- Click Upload Certificate, select your .pfx file, and enter the password.
+2. Add a Custom Domain
+- Under Custom domains, add the domain you want to secure.
+- Verify ownership via DNS records (CNAME and TXT).
+3. Bind the Certificate
+- Go to the Bindings tab under TLS/SSL settings.
+- Click Add TLS/SSL Binding.
+- Choose your custom domain and the uploaded certificate.
+- Select SNI SSL as the binding type.
+- Click Add Binding.
+4. Force HTTPS (Optional but Recommended)
+- Under General settings, set HTTPS Only to On.
+- Set Minimum TLS Version to 1.2 for better security
 
 # Public Sapient 14-06-2025
 
