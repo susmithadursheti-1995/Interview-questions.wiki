@@ -1,3 +1,20 @@
+# TCS 13-06-2025
+
+Q. shell script for disk size
+
+Q. Challenges you faced in ci/cd
+
+Q. Difference between ansible and 
+
+Q. count and if function
+
+Q. kubernetes cluster / vulnerabilities resolve
+
+Q. How you tag ssl certificates for webapps
+
+Q.
+
+
 # Public Sapient 14-06-2025
 
 ### Q 1. What is Azure Virtual Network (VNet), and why is it important?
