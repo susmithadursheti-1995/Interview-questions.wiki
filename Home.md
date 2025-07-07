@@ -2,7 +2,82 @@
 
 Q. shell script for disk size
 
+
+#!/bin/bash
+
+THRESHOLD=90
+USAGE=$(df / | tail -1 | awk '{print $5}' | sed 's/%//')
+
+if [ "$USAGE" -ge "$THRESHOLD" ]; then
+  echo "⚠️ Disk usage is at ${USAGE}% — exceeds threshold of ${THRESHOLD}%!"
+else
+  echo "✅ Disk usage is at ${USAGE}% — all good."
+fi
+
+ Line-by-Line Explanation
+
+#!/bin/bash
+
+
+- This is called the shebang line.
+- It tells your system to use the Bash shell to run the script.
+
+THRESHOLD=90
+
+
+- You're defining a variable called THRESHOLD and setting it to 90.
+- This means the script will trigger a warning if disk usage is 90% or higher.
+
+USAGE=$(df / | tail -1 | awk '{print $5}' | sed 's/%//')
+
+
+Let’s break this combo command down:
+- df / shows disk usage for the root (/) partition.
+- tail -1 grabs the last line of output (which contains actual usage).
+- awk '{print $5}' extracts the 5th column, which is the percentage used (e.g., 42%).
+- sed 's/%//' removes the percent sign, leaving just the number (e.g., 42).
+This result is stored in the variable USAGE.
+
+if [ "$USAGE" -ge "$THRESHOLD" ]; then
+
+
+- Checks if the current disk usage (USAGE) is greater than or equal to the threshold.
+- If true, it runs the block inside the then.
+
+  echo "⚠️ Disk usage is at ${USAGE}% — exceeds threshold of ${THRESHOLD}%!"
+
+
+- Prints a warning message showing current usage vs. the set threshold.
+
+else
+
+
+- Specifies what to do if the usage is below the threshold.
+
+  echo "✅ Disk usage is at ${USAGE}% — all good."
+
+- Prints a friendly message showing that everything is within limits.
+
+fi
+- Marks the end of the if-else block.
+
+
 Q. Challenges you faced in ci/cd
+
+In our project docker image was huge that also concerning security of docker image. Reduced image size by introducing docker multi stage build file and distroless images. Added security by removing the installed packages that are installed in the docker images.
+
+In Docker, distroless images are ultra-minimal container images that contain only your application and its runtime dependencies
+
+```
+FROM golang:1.20 AS builder
+WORKDIR /app
+COPY . .
+RUN go build -o myapp
+
+FROM gcr.io/distroless/static-debian12
+COPY --from=builder /app/myapp /
+CMD ["/myapp"]
+```
 
 Q. Difference between ansible and 
 
