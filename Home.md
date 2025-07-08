@@ -1,3 +1,15 @@
+# Capgemini
+Q. Terraform workflow
+Q. Ci/CD
+Q. Terraform Import
+Q. Docker commands
+Q. Terraform state file
+
+Second round
+
+Q. Jenkins
+Q. Kubernetes cluster connect to cluster and check on that fixing errors like crashloop.
+
 # TCS 13-06-2025
 
 Q. shell script for disk size
