@@ -345,6 +345,8 @@ Write a condition in ci/cd it should take by default dev -- devpool test -- test
 You can achieve this in an Azure DevOps YAML pipeline by using parameters to dynamically select the agent pool based on the environment. Here's an example:
 ```YAML
 
+
+
 parameters:
   - name: environment
     displayName: 'Select Environment'
@@ -370,6 +372,12 @@ Write a condition that test Stage should run only when pipeline is automatically
 
 You can configure an Azure DevOps YAML pipeline to automatically trigger when changes are pushed to the main branch, while also checking a variable condition and ensuring it runs only when triggered automatically. Here's how:
 ```YAML
+
+<img width="1230" height="741" alt="image" src="https://github.com/user-attachments/assets/b16f66a2-7c9c-48d3-8fd8-d54d7cbac27d" />
+
+<img width="1225" height="743" alt="image" src="https://github.com/user-attachments/assets/4675314d-d908-45c5-9b6e-4f378adf311e" />
+
+
 trigger:
   branches:
     include:
