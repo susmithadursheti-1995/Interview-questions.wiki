@@ -1,3 +1,17 @@
+Lyod's technology
+1. How terraform is different from Iac tools
+2. Difference between count and for_each
+3. Difference between map and list
+4. What are nslookups
+5. How do you write modules with conditions
+6. What are dependencies
+7. Difference between for_each and dynamic blocks
+8. What is terraform taint
+9. What happens when we delete resources manually when already terraform setup is there whether it create resource or give error?
+10. What are provisioners
+11. 
+
+
 # Capgemini
 Q. Terraform workflow
 Q. Ci/CD
