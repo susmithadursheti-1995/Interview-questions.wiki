@@ -14,7 +14,7 @@
 10. What are provisioners
 11. What is terraform drift
 
-# #HCL 15-07-2025
+# HCL 15-07-2025
 
 # Capgemini 07-07-2025
 
