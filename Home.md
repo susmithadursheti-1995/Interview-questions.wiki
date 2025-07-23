@@ -1,4 +1,7 @@
-Lyod's technology
+
+
+# Lyod's technology 19-07-2025
+
 1. How terraform is different from Iac tools
 2. Difference between count and for_each
 3. Difference between map and list
@@ -11,17 +14,15 @@ Lyod's technology
 10. What are provisioners
 11. What is terraform drift
 
+# #HCL 15-07-2025
 
-# Capgemini
+# Capgemini 07-07-2025
+
 Q. Terraform workflow
 Q. Ci/CD
 Q. Terraform Import
 Q. Docker commands
 Q. Terraform state file
-
-Second round
-
-Q. Jenkins
 Q. Kubernetes cluster connect to cluster and check on that fixing errors like crashloop.
 
 # TCS 13-06-2025
