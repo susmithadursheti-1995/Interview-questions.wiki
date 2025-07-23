@@ -9,7 +9,7 @@ Lyod's technology
 8. What is terraform taint
 9. What happens when we delete resources manually when already terraform setup is there whether it create resource or give error?
 10. What are provisioners
-11. 
+11. What is terraform drift
 
 
 # Capgemini
