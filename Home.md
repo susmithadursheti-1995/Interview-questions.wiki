@@ -3,10 +3,50 @@
 # Lyod's technology 19-07-2025
 
 1. How terraform is different from Iac tools
+
+Terraform is just one of several popular infrastructure-as-code tools available today. Here are some key differences between Terraform and other infrastructure-as-code tools.
+
+Configuration language. Terraform uses a custom declarative language called HashiCorp Configuration Language (HCL) to define infrastructure resources, while other tools like Ansible, Chef, and Puppet use their own configuration languages or rely on existing scripting languages like Python, Ruby, or YAML.
+Cloud platform support. Terraform is cloud-agnostic and supports provisioning resources on multiple cloud platforms such as AWS, Azure, and Google Cloud, while other tools like AWS CloudFormation and Google Cloud Deployment Manager are specific to a single cloud platform.
+
+Resource dependencies. Terraform has built-in support for managing dependencies between resources, so it can automatically order the provisioning and deletion of resources to avoid conflicts, while other tools may require manual management of dependencies.
+
+State management. Terraform uses a state file to track the current state of infrastructure resources, which allows it to perform incremental updates and maintain a consistent infrastructure state, while other tools may require manual tracking of resource states.
+
+Community support. Terraform has a large and active community of users and contributors, with a wide range of pre-built modules and plugins available, while other tools may have smaller communities and limited module support.
+
 2. Difference between count and for_each
+count: 
+Mechanism:
+count takes an integer value and creates that number of identical instances.
+Addressing Instances:
+Instances are addressed by their numerical index, starting from 0 (e.g., resource_type.name[0], resource_type.name[1]).
+
+Use Case:
+Best suited for creating a specific number of identical resources where the order of instances is not critical, or when conditionally creating a single resource (e.g., count = var.create_resource ? 1 : 0).
+
+Change Impact:
+Modifying a list used with count (e.g., adding or removing an item in the middle) can lead to the destruction and recreation of subsequent resources, as their indices change.
+
+for_each:
+Mechanism:
+for_each takes a map or a set of strings, and creates an instance for each item in the collection.
+Addressing Instances:
+Instances are addressed by their unique keys (for maps) or values (for sets), providing stable and persistent identifiers (e.g., resource_type.name["key1"], resource_type.name["valueA"]).
+
+Use Case:
+Ideal for creating multiple resources with different configurations, where each instance needs a unique and stable identifier, or when the order of instances is not guaranteed or should not affect resource stability.
+Change Impact:
+Adding or removing items from the for_each collection only affects the corresponding instance, without impacting other existing instances, thus preventing unintended recreation of resources.
+
 3. Difference between map and list
-4. What are nslookups
+
+A list is an ordered sequence of items, allowing duplicates, while a map (also known as a dictionary or associative array) stores data as key-value pairs, where keys must be unique
+
+4. What are lookups
+
 5. How do you write modules with conditions
+
 6. What are dependencies
 7. Difference between for_each and dynamic blocks
 8. What is terraform taint
